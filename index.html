@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>gửi N</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            width: 300px;
+            text-align: center;
+        }
+
+        .message {
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 90px;
+        }
+
+        .flower {
+            width: 80px;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #e0e0e0;
+        }
+
+        .next {
+            background: #ff8fb8;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div class="message" id="message"></div>
+
+    <div class="buttons">
+        <button class="back" id="backBtn">⬅ Quay lại</button>
+        <button class="next" id="nextBtn">Tiếp theo ➡</button>
+    </div>
+</div>
+
+<script>
+    const messages = [
+        {
+            text: "em có thể kể cho anh nghe tại sao sao em lại dận 😢"
+        },
+        {
+            text: "Thôi đừng buồn nữa, anh xin lũi. Anh cũng không biết anh sai chỗ nào, hi vọng em nói nên là em đừng buồn nữa được hông 🥺"
+        },
+        {
+            text: "Vậy em cho anh biết lỗi sai để anh sửa được không, chứ anh hông muốn em tức giận đâu. Tức giận là xấu lắm 😠💖"
+        },
+        {
+            text: "Anh tặng bông hoa nè  đừng giận nữa.\nKể cho anh lí do em giận đi được không?",
+            image: "nemhoa.jpeg"
+        }
+    ];
+
+    let index = 0;
+
+    const messageDiv = document.getElementById("message");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function updateMessage() {
+        const msg = messages[index];
+        messageDiv.innerHTML = msg.text.replace(/\n/g, "<br>");
+
+        if (msg.image) {
+            messageDiv.innerHTML += `<br><img src="${msg.image}" class="flower">`;
+        }
+
+        backBtn.disabled = index === 0;
+        nextBtn.disabled = index === messages.length - 1;
+    }
+
+    backBtn.onclick = () => {
+        if (index > 0) {
+            index--;
+            updateMessage();
+        }
+    };
+
+    nextBtn.onclick = () => {
+        if (index < messages.length - 1) {
+            index++;
+            updateMessage();
+        }
+    };
+
+    updateMessage();
+</script>
+
+</body>
+</html>
